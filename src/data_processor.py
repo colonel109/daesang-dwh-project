@@ -401,7 +401,7 @@ class ProfitAndLossProcessor:
             LEFT JOIN main.business_partner bp
                 ON pal.business_partner_code = bp.business_partner_code 
                 AND (pal.date >= bp.valid_from AND (pal.date <= bp.valid_to OR bp.valid_to IS NULL))
-            LEFT JOIN main.product p USING (product_code);
+            LEFT JOIN main.products p USING (product_code);
             """
 
         self.db_controller.execute_query(query)
