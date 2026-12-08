@@ -1,5 +1,4 @@
 import win32com.client as win32
-import pywintypes 
 from pathlib import Path
 import time, questionary
 from datetime import datetime
@@ -122,8 +121,8 @@ class ReportRefresher:
                 copy(file_path, dst)
                 print("\t\u2705 Đã tạo báo cáo thành công")
 
-            except pywintypes.com_error as e:
-                print(f"\t\u274C Tạo báo cáo thất bại, đang đóng file:\n{e}")
+            except Exception as e:
+                print(f"\t\u274C Tạo báo cáo thất bại:\n{e}")
                 wb.Close()
                 has_error = True
                 file_has_error.append(file_name)
